@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kam Omolida — Museum Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --white:#FFFFFF;
+  --off-white:#F9F7F4;
+  --sand:#F0EBE3;
+  --warm-gray:#E5DFD8;
+  --text:#1C1C1A;
+  --text-mid:#4A4844;
+  --text-muted:#8A857E;
+  --accent:#B85C38;
+  --accent-soft:#E8C4B0;
+  --gold:#9B7E3E;
+  --dark:#1A1815;
+}
+body{font-family:'Lato',sans-serif;background:var(--white);color:var(--text);font-size:16px;line-height:1.7;overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 4vw;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.06);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1rem;letter-spacing:0.02em;color:var(--text);text-decoration:none;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;font-weight:400;transition:color 0.2s;}
+.nav-links a:hover{color:var(--accent);}
+
+.hero{min-height:100vh;display:grid;grid-template-rows:1fr auto;background:var(--off-white);padding-top:72px;}
+.hero-main{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 72px);}
+.hero-text{display:flex;flex-direction:column;justify-content:center;padding:6vw 5vw 6vw 7vw;}
+.hero-kicker{font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:1.5rem;opacity:0;animation:up 0.7s 0.1s forwards;}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,4.5vw,5.5rem);font-weight:400;line-height:1.08;margin-bottom:1.5rem;opacity:0;animation:up 0.7s 0.2s forwards;}
+.hero-name em{font-style:italic;color:var(--text-muted);}
+.hero-role{font-size:1rem;font-weight:300;color:var(--text-mid);max-width:36ch;line-height:1.75;margin-bottom:2.5rem;border-left:2px solid var(--accent-soft);padding-left:1.25rem;opacity:0;animation:up 0.7s 0.3s forwards;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:3rem;opacity:0;animation:up 0.7s 0.4s forwards;}
+.badge{font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;border:1px solid var(--warm-gray);padding:0.35rem 0.9rem;color:var(--text-mid);font-weight:400;background:var(--white);border-radius:2px;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:up 0.7s 0.5s forwards;}
+.btn{display:inline-block;padding:0.75rem 1.75rem;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;text-decoration:none;border-radius:2px;transition:all 0.2s;}
+.btn-fill{background:var(--accent);color:var(--white);}
+.btn-fill:hover{background:#9e4a2a;}
+.btn-line{border:1px solid var(--text);color:var(--text);}
+.btn-line:hover{border-color:var(--accent);color:var(--accent);}
+
+.hero-image{background:var(--sand);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:4vw 4vw 5vw;gap:2.5rem;position:relative;overflow:hidden;}
+.hero-image::before{content:'';position:absolute;width:320px;height:320px;border-radius:50%;border:1px solid rgba(0,0,0,0.06);top:-60px;right:-60px;}
+.hero-image::after{content:'';position:absolute;width:200px;height:200px;border-radius:50%;border:1px solid rgba(0,0,0,0.06);top:-10px;right:-10px;}
+.avatar{width:200px;height:200px;border-radius:50%;background:var(--warm-gray);border:3px solid var(--white);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:3.5rem;color:var(--accent);font-style:italic;font-weight:400;box-shadow:0 8px 32px rgba(0,0,0,0.08);opacity:0;animation:fadein 0.9s 0.6s forwards;position:relative;z-index:1;flex-shrink:0;}
+.hero-stats{display:flex;gap:0;width:100%;background:var(--white);border-radius:4px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.06);opacity:0;animation:up 0.7s 0.8s forwards;}
+.stat{flex:1;padding:1.5rem 1rem;text-align:center;border-right:1px solid var(--sand);}
+.stat:last-child{border-right:none;}
+.stat-n{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:400;color:var(--accent);line-height:1;}
+.stat-l{font-size:0.72rem;letter-spacing:0.04em;color:var(--text-muted);margin-top:0.4rem;line-height:1.4;}
+
+.ticker-strip{background:var(--dark);color:rgba(255,255,255,0.45);padding:0.85rem 4vw;overflow:hidden;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;white-space:nowrap;}
+.ticker-inner{display:flex;gap:4rem;}
+.ticker-item span{color:var(--accent-soft);}
+
+section{padding:6rem 7vw;}
+.label{font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.75rem;}
+.label::after{content:'';flex:0 0 32px;height:1px;background:var(--accent-soft);}
+.h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:400;line-height:1.15;margin-bottom:2.5rem;}
+
+#about{background:var(--white);}
+.about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:6rem;align-items:start;}
+.about-body{font-size:1.05rem;font-weight:300;color:var(--text-mid);line-height:1.9;margin-bottom:1.5rem;}
+.about-body strong{font-weight:700;color:var(--text);}
+.about-cards{display:flex;flex-direction:column;gap:1rem;}
+.acard{background:var(--off-white);border-radius:4px;padding:1.5rem 1.75rem;border-left:3px solid var(--accent-soft);transition:border-color 0.2s;}
+.acard:hover{border-color:var(--accent);}
+.acard h4{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:400;margin-bottom:0.4rem;}
+.acard p{font-size:0.87rem;color:var(--text-muted);line-height:1.7;font-weight:300;}
+
+#expertise{background:var(--off-white);}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:0.5rem;}
+.ecard{background:var(--white);padding:2rem 1.75rem;border-radius:4px;border:1px solid transparent;transition:border-color 0.2s,transform 0.2s;}
+.ecard:hover{border-color:var(--accent-soft);transform:translateY(-3px);}
+.ecard-icon{font-size:1.4rem;margin-bottom:1rem;line-height:1;}
+.ecard h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:400;margin-bottom:0.6rem;}
+.ecard p{font-size:0.85rem;color:var(--text-muted);line-height:1.75;font-weight:300;}
+
+#experience{background:var(--white);}
+.timeline{max-width:800px;}
+.titem{display:grid;grid-template-columns:130px 1fr;gap:2.5rem;padding-bottom:3.5rem;margin-bottom:3.5rem;border-bottom:1px solid var(--sand);}
+.titem:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0;}
+.tyear{font-family:'Playfair Display',serif;font-size:0.9rem;font-style:italic;color:var(--text-muted);padding-top:0.2rem;line-height:1.6;}
+.torg{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:0.75rem;}
+.ttitle{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:400;margin-bottom:0.5rem;}
+.tdesc{font-size:0.9rem;color:var(--text-mid);line-height:1.85;font-weight:300;}
+.tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem;}
+.tag{font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;border:1px solid var(--warm-gray);padding:0.2rem 0.65rem;color:var(--text-muted);border-radius:2px;}
+
+#international{background:var(--sand);}
+.icom-card{background:var(--white);border-radius:6px;overflow:hidden;box-shadow:0 4px 32px rgba(0,0,0,0.07);display:grid;grid-template-columns:1fr 1.6fr;max-width:900px;}
+.icom-left{background:var(--dark);padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:space-between;}
+.icom-flag{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-soft);font-weight:700;}
+.icom-year{font-family:'Playfair Display',serif;font-size:5rem;font-weight:400;color:rgba(255,255,255,0.07);line-height:1;margin:2rem 0 1rem;}
+.icom-event{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:400;color:var(--white);line-height:1.3;font-style:italic;}
+.icom-sub{font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:0.5rem;letter-spacing:0.04em;}
+.icom-right{padding:3rem 2.5rem;}
+.icom-right blockquote{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:400;font-style:italic;color:var(--text-mid);line-height:1.7;border-left:3px solid var(--accent-soft);padding-left:1.25rem;margin-bottom:1.5rem;}
+.icom-right p{font-size:0.9rem;color:var(--text-muted);line-height:1.85;font-weight:300;margin-bottom:1rem;}
+.icom-link{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft);padding-bottom:0.15rem;transition:border-color 0.2s;margin-top:0.5rem;}
+.icom-link:hover{border-color:var(--accent);}
+
+.speaking-card{background:var(--off-white);border-radius:4px;display:grid;grid-template-columns:auto 1fr;gap:3rem;padding:3rem;align-items:start;max-width:780px;margin-top:4rem;}
+.sc-year{font-family:'Playfair Display',serif;font-size:4rem;font-weight:400;color:var(--accent-soft);line-height:1;font-style:italic;}
+.sc-event{font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:0.75rem;}
+.sc-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:400;font-style:italic;margin-bottom:1rem;}
+.sc-desc{font-size:0.9rem;color:var(--text-muted);line-height:1.85;font-weight:300;}
+
+#education{background:var(--off-white);}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;}
+.edu-item{padding-bottom:2rem;margin-bottom:2rem;border-bottom:1px solid var(--warm-gray);}
+.edu-item:last-child{border-bottom:none;}
+.edu-school{font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:0.4rem;}
+.edu-degree{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:400;margin-bottom:0.2rem;}
+.edu-sub{font-size:0.83rem;color:var(--text-muted);font-weight:300;font-style:italic;}
+.tools-title{font-size:0.9rem;font-weight:700;color:var(--text);margin-bottom:1rem;letter-spacing:0.02em;}
+.chips{display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.5rem;}
+.chip{font-size:0.73rem;letter-spacing:0.05em;border:1px solid var(--warm-gray);padding:0.3rem 0.85rem;color:var(--text-mid);border-radius:2px;font-weight:400;transition:border-color 0.15s,color 0.15s;background:var(--white);}
+.chip:hover{border-color:var(--accent);color:var(--accent);}
+
+#contact{background:var(--dark);color:var(--white);text-align:center;padding:7rem 4vw;}
+#contact .label{justify-content:center;color:var(--accent-soft);}
+#contact .label::after{background:rgba(232,196,176,0.25);}
+#contact .h2{color:var(--white);margin:0 auto 1.25rem;max-width:22ch;}
+#contact p{font-size:0.95rem;font-weight:300;color:rgba(255,255,255,0.5);max-width:44ch;margin:0 auto 3rem;line-height:1.85;}
+.contact-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-white{display:inline-block;padding:0.75rem 1.75rem;background:var(--white);color:var(--dark);font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;text-decoration:none;border-radius:2px;transition:background 0.2s;}
+.btn-white:hover{background:var(--accent-soft);}
+.btn-ghost{display:inline-block;padding:0.75rem 1.75rem;border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.7);font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;text-decoration:none;border-radius:2px;transition:border-color 0.2s;}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.55);}
+
+footer{background:#111;color:rgba(255,255,255,0.3);font-size:0.78rem;padding:1.5rem 4vw;display:flex;justify-content:space-between;align-items:center;}
+footer a{color:rgba(255,255,255,0.3);text-decoration:none;}
+footer a:hover{color:var(--accent-soft);}
+
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.on{opacity:1;transform:none;}
+
+@media(max-width:900px){
+  nav{padding:1rem 5vw;}
+  .hero-main{grid-template-columns:1fr;}
+  .hero-text{padding:4rem 6vw 3rem;}
+  .hero-image{padding:3rem 6vw 4rem;}
+  .about-grid,.edu-grid{grid-template-columns:1fr;gap:3rem;}
+  .exp-grid{grid-template-columns:1fr 1fr;}
+  .icom-card{grid-template-columns:1fr;}
+  .titem{grid-template-columns:1fr;gap:0.5rem;}
+  section{padding:5rem 6vw;}
+  .speaking-card{grid-template-columns:1fr;gap:1.5rem;}
+}
+@media(max-width:600px){
+  .exp-grid{grid-template-columns:1fr;}
+  .nav-links{gap:1rem;}
+  footer{flex-direction:column;gap:0.5rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Kam Omolida</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#international">Global</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-main">
+    <div class="hero-text">
+      <p class="hero-kicker">Museum Professional · Manila, Philippines</p>
+      <h1 class="hero-name">Henrielle<br>Louise <em>Omolida</em></h1>
+      <p class="hero-role">Cultural worker bridging collections stewardship with systems and database expertise — dedicated to making Philippine cultural heritage more accessible and enduring.</p>
+      <div class="hero-badges">
+        <span class="badge">Collections Management</span>
+        <span class="badge">Database Systems</span>
+        <span class="badge">Digital Assets</span>
+        <span class="badge">ICOM Philippines</span>
+        <span class="badge">MuseumNext Speaker</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#experience" class="btn btn-fill">See My Work</a>
+        <a href="https://www.linkedin.com/in/hlsomolida/" target="_blank" class="btn btn-line">LinkedIn</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="avatar">K</div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-n">8,000+</div>
+          <div class="stat-l">Collection objects managed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">100+</div>
+          <div class="stat-l">Professionals trained nationally</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">4,500+</div>
+          <div class="stat-l">ICOM Dubai 2025 participants</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker-strip">
+    <div class="ticker-inner">
+      <span class="ticker-item">Ayala Museum &nbsp;·&nbsp; <span>Senior Collections Associate</span></span>
+      <span class="ticker-item">&nbsp;&nbsp;&nbsp;&nbsp;MuseumNext &nbsp;·&nbsp; <span>International Speaker 2022</span></span>
+      <span class="ticker-item">&nbsp;&nbsp;&nbsp;&nbsp;ICOM Philippines &nbsp;·&nbsp; <span>ICOM Dubai 2025 Young Professional Grantee</span></span>
+      <span class="ticker-item">&nbsp;&nbsp;&nbsp;&nbsp;UNESCO &nbsp;·&nbsp; <span>Zero In Community Museum Workshop</span></span>
+      <span class="ticker-item">&nbsp;&nbsp;&nbsp;&nbsp;Ateneo de Manila University &nbsp;·&nbsp; <span>BFA Art Management &amp; BA European Studies</span></span>
+      <span class="ticker-item">&nbsp;&nbsp;&nbsp;&nbsp;King's College London &nbsp;·&nbsp; <span>Postgraduate</span></span>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <p class="label reveal">About</p>
+      <h2 class="h2 reveal">A Cultural Worker at the Intersection of Heritage &amp; Technology</h2>
+      <p class="about-body reveal">Kam Omolida is a Manila-based museum professional with deep roots in Philippine arts and culture. Her work sits at a rare intersection: the humanistic world of collections care and the precision of <strong>database architecture and systems management</strong> — a combination increasingly essential in the modern museum landscape.</p>
+      <p class="about-body reveal">At the Ayala Museum, she manages both physical and digital access to over 8,000 collection objects, develops inclusive access programs, and coordinates cross-institutional partnerships. Her academic background spans Art Management, European Studies, and postgraduate study at <strong>King's College London</strong>.</p>
+      <p class="about-body reveal">Recognized internationally through <strong>MuseumNext</strong> and the <strong>ICOM Young Professional Grant</strong>, Kam brings a distinctly Southeast Asian perspective to global conversations about the future of museums — and carries those conversations back into the Philippine cultural scene.</p>
+    </div>
+    <div class="about-cards">
+      <div class="acard reveal">
+        <h4>Collections Stewardship</h4>
+        <p>End-to-end care of physical and digital collections: inventories, cataloguing, condition monitoring, and access facilitation for researchers and public audiences.</p>
+      </div>
+      <div class="acard reveal">
+        <h4>Systems &amp; Database Management</h4>
+        <p>Designing and maintaining robust information architectures — from metadata schemas to CMS migration — that serve both institutional rigor and public discovery.</p>
+      </div>
+      <div class="acard reveal">
+        <h4>Community Museum Development</h4>
+        <p>National-scale training, inter-institutional consortiums, and UNESCO-funded capacity building programs for Philippine regional museums.</p>
+      </div>
+      <div class="acard reveal">
+        <h4>International Engagement</h4>
+        <p>Speaker at MuseumNext; ICOM ICTOP Young Professional Grant recipient; active contributor to global discourse on the future of museum practice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="expertise">
+  <p class="label reveal">Core Expertise</p>
+  <h2 class="h2 reveal">What I Bring</h2>
+  <div class="exp-grid">
+    <div class="ecard reveal">
+      <div class="ecard-icon">🗄️</div>
+      <h3>Collections Management</h3>
+      <p>Physical and digital collection care across 8,000+ objects. Inventory, cataloguing, condition assessment, and multi-format access programs.</p>
+    </div>
+    <div class="ecard reveal">
+      <div class="ecard-icon">🖥️</div>
+      <h3>Database &amp; Systems Design</h3>
+      <p>CMS architecture, data quality management, metadata standards, and staff training on collections management platforms.</p>
+    </div>
+    <div class="ecard reveal">
+      <div class="ecard-icon">📁</div>
+      <h3>Digital Asset Management</h3>
+      <p>Digitisation workflows, preservation standards, rights management, and interoperable access for research and public audiences.</p>
+    </div>
+    <div class="ecard reveal">
+      <div class="ecard-icon">🏛️</div>
+      <h3>Exhibition Coordination</h3>
+      <p>Traveling exhibition logistics across 7 Metro Manila venues; collections-based programming; inclusive access initiatives.</p>
+    </div>
+    <div class="ecard reveal">
+      <div class="ecard-icon">🌏</div>
+      <h3>Community Museum Capacity</h3>
+      <p>National training programs, museum consortiums, and UNESCO-funded initiatives to build local and regional museum capacity in the Philippines.</p>
+    </div>
+    <div class="ecard reveal">
+      <div class="ecard-icon">🤝</div>
+      <h3>Institutional &amp; Partner Relations</h3>
+      <p>Liaison with museum directors, international bodies, government partners, and community groups across local and international programs.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <p class="label reveal">Experience</p>
+  <h2 class="h2 reveal">Professional History</h2>
+  <div class="timeline">
+    <div class="titem reveal">
+      <div class="tyear">Present<br><br>Senior Role</div>
+      <div>
+        <div class="torg">Ayala Museum · Makati, Philippines</div>
+        <div class="ttitle">Senior Collections Associate</div>
+        <p class="tdesc">Manages and enables access to over 8,000 objects in both physical and digital formats. Oversees digital asset management, catalogue maintenance, and inventory completion. Contributes to collections-related programs and inclusive access initiatives — including co-organizing the <em>Collections Corner: Touch the Object</em> program, designed to connect audiences with artifacts through close, tactile interaction.</p>
+        <div class="tags">
+          <span class="tag">Collections Management</span>
+          <span class="tag">Digital Assets</span>
+          <span class="tag">Cataloguing</span>
+          <span class="tag">Access Programs</span>
+          <span class="tag">Inclusive Design</span>
+        </div>
+      </div>
+    </div>
+    <div class="titem reveal">
+      <div class="tyear">Prior<br><br>Exhibitions</div>
+      <div>
+        <div class="torg">Ayala Museum · Makati, Philippines</div>
+        <div class="ttitle">Traveling Exhibition Program Coordinator</div>
+        <p class="tdesc">Managed logistics and administrative requirements for a traveling exhibition program mounted across 7 venues in Metro Manila. Facilitated the Office of the Museum Director's appointments and correspondence, including review of documents and liaison with local and international partners.</p>
+        <div class="tags">
+          <span class="tag">Exhibition Logistics</span>
+          <span class="tag">Partner Relations</span>
+          <span class="tag">Project Coordination</span>
+        </div>
+      </div>
+    </div>
+    <div class="titem reveal">
+      <div class="tyear">2022<br><br>UNESCO Project</div>
+      <div>
+        <div class="torg">UNESCO-Funded Consortium · Philippines</div>
+        <div class="ttitle">Project Coordinator — Zero In</div>
+        <p class="tdesc">Planned and implemented <em>Zero In: Workshop on Establishing Community Museums</em>, a UNESCO-funded 4-day national training program for over 100 professionals from local and regional cultural institutions. The consortium united five of the Philippines' premier private museums: Ateneo Art Gallery, Ayala Museum, Bahay Tsinoy, Lopez Memorial Museum and Library, and Museo Pambata.</p>
+        <div class="tags">
+          <span class="tag">UNESCO</span>
+          <span class="tag">Community Museums</span>
+          <span class="tag">Training Programs</span>
+          <span class="tag">Museum Consortium</span>
+          <span class="tag">Capacity Building</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="international">
+  <p class="label reveal">International Engagement</p>
+  <h2 class="h2 reveal">On the Global Stage</h2>
+  <div class="icom-card reveal">
+    <div class="icom-left">
+      <div class="icom-flag">ICOM Young Professional Grant · 2025</div>
+      <div>
+        <div class="icom-year">2025</div>
+        <div class="icom-event">ICOM General Conference<br>Dubai, UAE</div>
+        <div class="icom-sub">ICOM Philippines · ICTOP Young Professional Grantee</div>
+      </div>
+    </div>
+    <div class="icom-right">
+      <blockquote>"Participating in ICOM Dubai 2025 was an invaluable experience that broadened my understanding of international museum practice and its future direction."</blockquote>
+      <p>As a recipient of the ICOM ICTOP Young Professional Grant, Kam attended the ICOM General Conference in Dubai — the first time the conference was held in the Arab world — under the theme <em>"The Future of Museums in Rapidly Changing Societies."</em> Over 4,500 participants from around the world convened across scientific days, workshops, mentorship sessions, and keynote addresses.</p>
+      <p>Kam engaged with sessions on post-digital museology, artificial intelligence in museum work, intangible heritage stewardship, sacred object care, and community engagement. She participated in the joint ICOFOM–COMCOL–ICTOP symposium on the next generation of museum professionals, gaining deep insight into the governance structures that sustain the global museum network.</p>
+      <a href="https://ictop.mini.icom.museum/report-from-young-museum-professionals-grantees-for-icom-dubai-2025/" target="_blank" class="icom-link">Read her full report →</a>
+    </div>
+  </div>
+
+  <div class="speaking-card reveal">
+    <div class="sc-year">2022</div>
+    <div>
+      <div class="sc-event">MuseumNext · Next Generation Summit</div>
+      <div class="sc-title">"Musings on Reverse Mentoring"</div>
+      <p class="sc-desc">Invited to speak at MuseumNext's Next Generation Summit — one of the foremost global platforms for museum innovation — Kam shared her reflections on reverse mentoring and its transformative potential for museum management dynamics, institutional culture, and staff relationships. A distinctly Southeast Asian voice in a global conversation about how museums evolve from within.</p>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="edu-grid">
+    <div>
+      <p class="label reveal">Education</p>
+      <h2 class="h2 reveal">Academic Foundations</h2>
+      <div class="edu-item reveal">
+        <div class="edu-school">King's College London</div>
+        <div class="edu-degree">Postgraduate Study</div>
+        <div class="edu-sub">United Kingdom</div>
+      </div>
+      <div class="edu-item reveal">
+        <div class="edu-school">Ateneo de Manila University</div>
+        <div class="edu-degree">BFA in Art Management</div>
+        <div class="edu-sub">Quezon City, Philippines</div>
+      </div>
+      <div class="edu-item reveal">
+        <div class="edu-school">Ateneo de Manila University</div>
+        <div class="edu-degree">BA in European Studies</div>
+        <div class="edu-sub">Quezon City, Philippines</div>
+      </div>
+    </div>
+    <div style="padding-top:5rem;">
+      <p class="label reveal">Tools &amp; Systems</p>
+      <p class="tools-title reveal">Technical Proficiencies</p>
+      <div class="chips reveal">
+        <span class="chip">Collections Management Systems</span>
+        <span class="chip">Digital Asset Management</span>
+        <span class="chip">Database Architecture</span>
+        <span class="chip">Metadata Standards</span>
+        <span class="chip">Catalogue Development</span>
+        <span class="chip">Digitisation Workflows</span>
+        <span class="chip">Inventory Management</span>
+        <span class="chip">Exhibition Documentation</span>
+        <span class="chip">Records Management</span>
+        <span class="chip">Access &amp; Outreach Programs</span>
+        <span class="chip">Research &amp; Documentation</span>
+        <span class="chip">Microsoft Office Suite</span>
+      </div>
+      <div style="margin-top:2.5rem;" class="reveal">
+        <p class="tools-title">Affiliations</p>
+        <div class="chips" style="margin-top:0.5rem;">
+          <span class="chip">ICOM Philippines</span>
+          <span class="chip">ICOM ICTOP</span>
+          <span class="chip">MuseumNext</span>
+          <span class="chip">Zero In Consortium</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="label">Get In Touch</p>
+  <h2 class="h2">Open to Opportunities &amp; Collaborations</h2>
+  <p>Whether you're a museum, cultural institution, arts organization, or fellow practitioner in the Philippine heritage scene — Kam would love to connect.</p>
+  <div class="contact-btns">
+    <a href="https://www.linkedin.com/in/hlsomolida/" target="_blank" class="btn-white">Connect on LinkedIn</a>
+    <a href="https://www.museumnext.com/speakers/kam-omolida/" target="_blank" class="btn-ghost">MuseumNext Profile</a>
+    <a href="https://ictop.mini.icom.museum/report-from-young-museum-professionals-grantees-for-icom-dubai-2025/" target="_blank" class="btn-ghost">ICOM Report</a>
+  </div>
+</section>
+
+<footer>
+  <div>© 2025 Henrielle Louise Omolida · Manila, Philippines</div>
+  <div>
+    <a href="https://www.linkedin.com/in/hlsomolida/" target="_blank">LinkedIn</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.museumnext.com/speakers/kam-omolida/" target="_blank">MuseumNext</a>
+    &nbsp;·&nbsp;
+    <a href="https://ictop.mini.icom.museum/report-from-young-museum-professionals-grantees-for-icom-dubai-2025/" target="_blank">ICOM ICTOP</a>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(e=>{e.forEach(i=>{if(i.isIntersecting){i.target.classList.add('on');io.unobserve(i.target);}});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
